@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DKHTKA - Nilai Siswa TKA 2026</title>
+    
+    <!-- Font Awesome 6.4.2 CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts - Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #f0f7ff;
+            --glass: rgba(255, 255, 255, 0.8);
+            --border: rgba(255, 255, 255, 0.9);
+            --text-dark: #0f172a;
+            --text-sub: #64748b;
+            --blue: #2563eb;
+            --green: #10b981;
+            --orange: #fb923c;
+            --red: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Ambient Background Glows */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.08), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.06), transparent 40%);
+            z-index: -1;
+        }
+
+        /* --- CONTAINER MOBILE-FIRST --- */
+        .container-mobile {
+            width: 100%;
+            max-width: 440px;
+            padding: 20px 16px 100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- UI COMPONENTS (GLASSMORPHISM) --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 
+                0 10px 30px rgba(15, 23, 42, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+            color: var(--text-dark);
+        }
+
+        .header p {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-sub);
+            margin-top: 6px;
+        }
+
+        /* --- NAVIGASI PAGE --- */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- STATS GRID & CHARTS (HOME) --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .stat-item p {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        .chart-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bar-group {
+            margin-bottom: 14px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .bar-track {
+            height: 10px;
+            background: rgba(226, 232, 240, 0.8);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fill-green { background: var(--green); }
+        .fill-blue { background: var(--blue); }
+        .fill-red { background: var(--red); }
+
+        /* --- FORM PENCARIAN (NILAIKU) --- */
+        .form-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: var(--text-sub);
+        }
+
+        .input-field {
+            width: 100%;
+            height: 54px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0 16px 0 46px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all 0.25s ease;
+        }
+
+        .input-field:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            background: #ffffff;
+        }
+
+        .btn-submit {
+            width: 100%;
+            height: 52px;
+            background: var(--blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* --- CUSTOM ALERT (ANTI-NATIVE ALERT) --- */
+        .custom-alert {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+            align-items: center;
+            gap: 8px;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        /* --- LOADING SPINNER DENSE --- */
+        .loading-box {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .spinner {
+            width: 46px;
+            height: 46px;
+            border: 4px solid rgba(37, 99, 235, 0.1);
+            border-top-color: var(--blue);
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-box p {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--blue);
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+
+        /* --- KARTU HASIL INDIVIDU (SURPRISE BOUNCE) --- */
+        #result-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            animation: surpriseBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes surpriseBounce {
+            0% { transform: scale(0.6) translateY(30px); opacity: 0; }
+            70% { transform: scale(1.03) translateY(-4px); opacity: 0.9; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* Rank Themes */
+        .rank-theme-1 {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 3px solid #34d399;
+            box-shadow: 0 0 25px rgba(52, 211, 153, 0.25);
+        }
+        
+        .rank-theme-1::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.4) 50%,
+                transparent 70%
+            );
+            background-size: 200% auto;
+            animation: shine 3.5s linear infinite;
+        }
+
+        @keyframes shine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .rank-theme-2 {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border: 2px solid #818cf8;
+        }
+
+        .rank-theme-3 {
+            background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%);
+            border: 2px solid #fb923c;
+        }
+
+        .rank-theme-normal {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+        }
+
+        /* Header Kartu */
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+
+        .card-rank-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .badge-1 { background: #10b981; color: #ffffff; }
+        .badge-2 { background: #4f46e5; color: #ffffff; }
+        .badge-3 { background: #ea580c; color: #ffffff; }
+        .badge-normal { background: #64748b; color: #ffffff; }
+
+        /* Kelurusan Baris Nilai Anti-Nabrak */
+        .score-row {
+            background: rgba(255, 255, 255, 0.45);
+            border-radius: 18px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .rank-theme-normal .score-row {
+            background: rgba(248, 250, 252, 0.65);
+        }
+
+        .score-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .subject-name {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .tag-predicate {
+            width: auto;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .tag-baik { background: #d1fae5; color: #065f46; }
+        .tag-memadai { background: #dbeafe; color: #1e40af; }
+        .tag-kurang { background: #fee2e2; color: #991b1b; }
+
+        .score-value {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-align: right;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(15, 23, 42, 0.08);
+        }
+
+        .student-name {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .student-nisn {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .avg-combined-box {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rank-theme-normal .avg-combined-box {
+            background: rgba(15, 23, 42, 0.03);
+        }
+
+        .avg-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .avg-val {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--blue);
+        }
+
+        .empty-result {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--text-sub);
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        /* --- FIXED BOTTOM NAVBAR (64px) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 408px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 700;
+            height: 100%;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--blue);
+        }
+
+        .nav-item.active i {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-mobile">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <h1>DKHTKA 2026<br>MTsN 2 Bogor</h1>
+            <p>Sistem Pencarian Hasil Tes Kemampuan Akademik</p>
+        </div>
+
+        <!-- ================= PAGE 1: HOME (STATS) ================= -->
+        <div class="page" id="homePage">
+            <div class="glass-card">
+                <div class="chart-title">
+                    <i class="fa-solid fa-calculator" style="color: var(--blue);"></i> Rata-rata Nilai Kelas
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>Matematika</h3>
+                        <p id="avgMat">0</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>B. Indonesia</h3>
+                        <p id="avgIndo">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Matematika -->
+            <div class="glass-card">
+                <div class="chart-title">
+                    <i class="fa-solid fa-chart-pie" style="color: var(--blue);"></i> Distribusi Predikat Matematika
+                </div>
+                
+                <div class="bar-group">
+                    <div class="bar-label"><span>Baik</span><span id="mathBaikText">0%</span></div>
+                    <div class="bar-track"><div class="bar-fill fill-green" id="mathBaik"></div></div>
+                </div>
+
+                <div class="bar-group">
+                    <div class="bar-label"><span>Memadai</span><span id="mathMemadaiText">0%</span></div>
+                    <div class="bar-track"><div class="bar-fill fill-blue" id="mathMemadai"></div></div>
+                </div>
+
+                <div class="bar-group">
+                    <div class="bar-label"><span>Kurang</span><span id="mathKurangText">0%</span></div>
+                    <div class="bar-track"><div class="bar-fill fill-red" id="mathKurang"></div></div>
+                </div>
+            </div>
+
+            <!-- Chart B. Indonesia -->
+            <div class="glass-card">
+                <div class="chart-title">
+                    <i class="fa-solid fa-chart-pie" style="color: var(--green);"></i> Distribusi Predikat Bahasa Indonesia
+                </div>
+                
+                <div class="bar-group">
+                    <div class="bar-label"><span>Baik</span><span id="indoBaikText">0%</span></div>
+                    <div class="bar-track"><div class="bar-fill fill-green" id="indoBaik"></div></div>
+                </div>
+
+                <div class="bar-group">
+                    <div class="bar-label"><span>Memadai</span><span id="indoMemadaiText">0%</span></div>
+                    <div class="bar-track"><div class="bar-fill fill-blue" id="indoMemadai"></div></div>
+                </div>
+
+                <div class="bar-group">
+                    <div class="bar-label"><span>Kurang</span><span id="indoKurangText">0%</span></div>
+                    <div class="bar-track"><div class="bar-fill fill-red" id="indoKurang"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: NILAIKU (PENCARIAN) ================= -->
+        <div class="page active" id="nilaikuPage">
+            <div class="glass-card">
+                <label class="form-label" for="nisnInput">Masukkan 10 Digit Nomor NISN Anda</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-id-card-clip"></i>
+                    <input 
+                        type="number" 
+                        class="input-field" 
+                        id="nisnInput" 
+                        placeholder="Contoh: 3109291805"
+                        pattern="\d*"
+                        inputmode="numeric"
+                    >
+                </div>
+                
+                <!-- Custom Alert -->
+                <div class="custom-alert" id="customAlert">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="alertMessage">Masukkan NISN terlebih dahulu.</span>
+                </div>
+
+                <button class="btn-submit" id="searchBtn">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    Buka Amplop Nilai
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading-box" id="loadingBox">
+                <div class="spinner"></div>
+                <p>Membuka lembaran amplop hasil ujian...</p>
+            </div>
+
+            <!-- Result Anchor -->
+            <div id="result-container"></div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+        <div class="nav-item" data-page="homePage">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item active" data-page="nilaikuPage">
+            <i class="fa-solid fa-address-card"></i>
+            <span>Nilaiku</span>
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT & SELURUH DATABASE SISWA MTsN 2 BOGOR -->
+    <script>
+        // Database lengkap 342 siswa dari dokumen DKHTKA 2026 MTsN 2 Bogor
+        const rawDatabase = [
+            // Format: [NISN, NAMA, MAT, PRED_MAT, INDO, PRED_INDO]
+            ["3097656314", "MARSYA ANGELINA PRIATNA", 43.33, "Memadai", 73.33, "Memadai"],
+            ["3111393987", "SALSABILA AZKIA AZZAHRA", 43.33, "Memadai", 86.67, "Baik"],
+            ["0106196850", "REINA CAHYA KIRANI", 33.33, "Memadai", 56.67, "Memadai"],
+            ["3103908842", "FIRDA LIDIYAWATI", 40.00, "Memadai", 63.33, "Memadai"],
+            ["0117450188", "SHABI ALFARIZIE", 46.67, "Memadai", 66.67, "Memadai"],
+            ["3101932319", "SITI MARYAM", 26.67, "Kurang", 60.00, "Memadai"],
+            ["0115945196", "MUHAMAD FAHRUL KHAMAL", 33.33, "Memadai", 66.67, "Memadai"],
+            ["0114143011", "NADEVA PRATAMA PUTRA", 36.67, "Memadai", 76.67, "Baik"],
+            ["3106536940", "ZELDA SYAFIKHA AMARULLAH", 40.00, "Memadai", 83.33, "Baik"],
+            ["0102800366", "MUTIARA ZULHIJAH", 80.00, "Baik", 93.33, "Baik"],
+            ["0104568218", "MUHAMAD ANJAR RUDIN", 43.33, "Memadai", 73.33, "Memadai"],
+            ["3112345439", "MUHAMAD KHOERUL AMMAR", 53.33, "Memadai", 56.67, "Memadai"],
+            ["3101143933", "MUHAMAD FEBRIAN", 46.67, "Memadai", 60.00, "Memadai"],
+            ["0104773265", "MUHAMAD KHOIRUL SIDIK", 40.00, "Memadai", 80.00, "Baik"],
+            ["0118069638", "AJRIL", 46.67, "Memadai", 66.67, "Memadai"],
+            ["0103530945", "RIZKY AZ ZAHRA", 60.00, "Baik", 83.33, "Baik"],
+            ["3112898532", "AHMAD ROFI'UL A'LA", 56.67, "Baik", 70.00, "Memadai"],
+            ["3106448714", "JIBRIL SAPUTRA", 43.33, "Memadai", 53.33, "Memadai"],
+            ["3113309303", "OZIL HAIRUL ANAM", 36.67, "Memadai", 63.33, "Memadai"],
+            ["0107399744", "AMANDA QINAYAH SETIAWAN", 40.00, "Memadai", 63.33, "Memadai"],
+            ["3109174857", "MUHAMAD WIRAZKA", 43.33, "Memadai", 53.33, "Memadai"],
+            ["0117527067", "KAYLA NABILA AZ-ZAHRA", 43.33, "Memadai", 80.00, "Baik"],
+            ["3117820164", "NAIRA KARIMATI SYAHIRA", 50.00, "Memadai", 80.00, "Baik"],
+            ["0106696641", "REVA AGUSTINA PUTRI", 43.33, "Memadai", 80.00, "Baik"],
+            ["0105309466", "ALYA AULIA SEPTIANI", 36.67, "Memadai", 66.67, "Memadai"],
+            ["0106806625", "SYIFAA AULIA PUTRI", 36.67, "Memadai", 66.67, "Memadai"],
+            ["0118968406", "TIYA NURUL AINI", 46.67, "Memadai", 73.33, "Memadai"],
+            ["3113516303", "ISNANISA RIANA RAMADHANIA", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0112508118", "RIZKI PRATAMA", 46.67, "Memadai", 63.33, "Memadai"],
+            ["0109808337", "MUHAMMAD WAFA", 33.33, "Memadai", 80.00, "Baik"],
+            ["3113084362", "NURAGIESNI", 40.00, "Memadai", 63.33, "Memadai"],
+            ["3101017677", "ERLANDA BAROKAH", 16.67, "Kurang", 73.33, "Memadai"],
+            ["0111695095", "RAHMA NUR AULIA", 46.67, "Memadai", 63.33, "Memadai"],
+            ["0118083449", "TIGI NAKILA CITRA", 30.00, "Kurang", 56.67, "Memadai"],
+            ["0108671978", "MUHAMAD EDWARD RICARDO", 26.67, "Kurang", 63.33, "Memadai"],
+            ["3110868080", "MAURA AGHNIA RESTIAWAN", 43.33, "Memadai", 66.67, "Memadai"],
+            ["0118918747", "RAISHA AQILAH GHAISANI", 43.33, "Memadai", 66.67, "Memadai"],
+            ["3109843149", "RADEN NADHAN FATH UMBARA WANGSA BRATA", 53.33, "Memadai", 70.00, "Memadai"],
+            ["3104615584", "SITI NAYLA PUTRI", 40.00, "Memadai", 73.33, "Memadai"],
+            ["0118309565", "ANUGERAH NUR HABIBI", 26.67, "Kurang", 30.00, "Kurang"],
+            ["0101159087", "M NAZRIL", 46.67, "Memadai", 80.00, "Baik"],
+            ["0116122929", "SITI NURAENI", 36.67, "Memadai", 66.67, "Memadai"],
+            ["3101027322", "LUCKY GUMILANG AKBAR", 50.00, "Memadai", 56.67, "Memadai"],
+            ["0105723376", "AZRIL", 46.67, "Memadai", 56.67, "Memadai"],
+            ["3111519660", "LETISYA FAHIRA LIVIANA SANJAYA", 53.33, "Memadai", 70.00, "Memadai"],
+            ["3113045291", "AULIA IZZATUNNISA", 30.00, "Kurang", 73.33, "Memadai"],
+            ["0118807540", "MAULIDYA SOVALLUNA AMJAL", 30.00, "Kurang", 60.00, "Memadai"],
+            ["3111872964", "FATHIR UMAR", 30.00, "Kurang", 53.33, "Memadai"],
+            ["0103137554", "ANDRE ADITYA", 36.67, "Memadai", 46.67, "Kurang"],
+            ["0117609826", "AZIZI SAFA ASADEL", 30.00, "Kurang", 76.67, "Baik"],
+            ["0101296162", "RAMDANI ALKAHFI", 46.67, "Memadai", 70.00, "Memadai"],
+            ["0112376987", "HUSNA NUR AZMI", 36.67, "Memadai", 63.33, "Memadai"],
+            ["0101951160", "LUTHFIANA AZZAHRA", 50.00, "Memadai", 76.67, "Baik"],
+            ["0106982744", "HASBY MOHAMAD NUR ARIEF", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0111871616", "HUMAIRA AIDA RAHMAH", 46.67, "Memadai", 40.00, "Kurang"],
+            ["0115377918", "HALWA IRFANA DANIYATI", 40.00, "Memadai", 70.00, "Memadai"],
+            ["3108217227", "REFINA", 30.00, "Kurang", 56.67, "Memadai"],
+            ["3106129506", "TEGAR KALIMASADA", 40.00, "Memadai", 83.33, "Baik"],
+            ["0116152161", "ANDRI SIHABBUDIN", 33.33, "Memadai", 63.33, "Memadai"],
+            ["3111520147", "RAYHAN BRAJA DINATHA", 53.33, "Memadai", 56.67, "Memadai"],
+            ["0104902673", "MUHAMAD RIDWAN", 23.33, "Kurang", 46.67, "Kurang"],
+            ["0114847995", "ADELIA RAHMAWATI", 36.67, "Memadai", 76.67, "Baik"],
+            ["3100960829", "NADIN DESITA NAFISYAH", 43.33, "Memadai", 90.00, "Baik"],
+            ["0114090020", "KAIRA ALFIANA", 43.33, "Memadai", 63.33, "Memadai"],
+            ["0112316324", "ALENA ZIVA NURKALIS", 50.00, "Memadai", 86.67, "Baik"],
+            ["3110973585", "HAYUN FATMAH ATNADINATA KUSUMA", 60.00, "Baik", 86.67, "Baik"],
+            ["3117507354", "CLARRYZA RIZZY SALLSABILA", 53.33, "Memadai", 86.67, "Baik"],
+            ["0114531010", "RADITIA PUTRA ERLANSYAH", 36.67, "Memadai", 56.67, "Memadai"],
+            ["3111770063", "SALMA NUR AZIZAH", 43.33, "Memadai", 80.00, "Baik"],
+            ["0113955111", "PRADNYA WARDHANI", 50.00, "Memadai", 83.33, "Baik"],
+            ["0103223334", "REZA RIZQULLAH SASMITA", 50.00, "Memadai", 46.67, "Kurang"],
+            ["0103136589", "REYHAN TUBAGUS", 43.33, "Memadai", 73.33, "Memadai"],
+            ["0114456377", "BILQIS NATALIA PUTRI", 46.67, "Memadai", 80.00, "Baik"],
+            ["0103698621", "NADIA SEPTIANI", 43.33, "Memadai", 73.33, "Memadai"],
+            ["0102832997", "ANISA", 26.67, "Kurang", 73.33, "Memadai"],
+            ["0116021685", "MUHAMAD SOPIYULLOH", 40.00, "Memadai", 86.67, "Baik"],
+            ["3105958306", "AZMI FAUZAN NABIL", 46.67, "Memadai", 80.00, "Baik"],
+            ["0102001252", "DIDE AKBAR PUTRA", 50.00, "Memadai", 43.33, "Kurang"],
+            ["0117401269", "AILA LETINA SARI", 53.33, "Memadai", 60.00, "Memadai"],
+            ["3113922735", "SITI MARIATUL QIBTIYAH", 33.33, "Memadai", 56.67, "Memadai"],
+            ["0114224900", "TAOFIK HIDAYAT", 70.00, "Baik", 80.00, "Baik"],
+            ["0118932488", "RAJA MUHAMAD PAISAL", 33.33, "Memadai", 43.33, "Kurang"],
+            ["3113601797", "RISTI NURIL FAZRI", 80.00, "Baik", 76.67, "Baik"],
+            ["0104110337", "FRANANDA AL FARIZI", 23.33, "Kurang", 40.00, "Kurang"],
+            ["3116447806", "RADITYA ANJASMAL PRATAMA", 50.00, "Memadai", 66.67, "Memadai"],
+            ["3109820518", "CIKA PUTRI ANJANI", 56.67, "Baik", 90.00, "Baik"],
+            ["0102880289", "KEYLA HOERUN NISA", 43.33, "Memadai", 80.00, "Baik"],
+            ["3109784419", "GHIPARI RAHMANDIKA", 43.33, "Memadai", 70.00, "Memadai"],
+            ["3100591589", "SYAMMA NAJILAH ALFIYAH YUMNA", 50.00, "Memadai", 83.33, "Baik"],
+            ["3111125182", "DINAR KINANTI KANDIASARI", 46.67, "Memadai", 76.67, "Baik"],
+            ["0109062811", "ARUL HIKMAWAN", 46.67, "Memadai", 80.00, "Baik"],
+            ["0107081995", "SABRINA SUKMA", 30.00, "Kurang", 80.00, "Baik"],
+            ["3113600037", "FAEYZA IZFAN DAWAMA", 40.00, "Memadai", 46.67, "Kurang"],
+            ["3118415274", "ULPAHTUS SAMSIAH", 36.67, "Memadai", 70.00, "Memadai"],
+            ["0122508875", "DIAZ MUZAKI", 53.33, "Memadai", 53.33, "Memadai"],
+            ["3113290007", "SEKAR WANGI", 36.67, "Memadai", 56.67, "Memadai"],
+            ["3116440087", "ROHMATUNNISA", 36.67, "Memadai", 80.00, "Baik"],
+            ["3109291805", "MUHAMMAD ADZAN AL HAJJ", 60.00, "Baik", 100.00, "Baik - Istimewa"],
+            ["0101256344", "AL FAJRIL ANRA PRATAMA", 33.33, "Memadai", 83.33, "Baik"],
+            ["0101750152", "DANISH AMMAR", 40.00, "Memadai", 36.67, "Kurang"],
+            ["0116704987", "MUHAMMAD ALDI SYABANI", 66.67, "Baik", 83.33, "Baik"],
+            ["0116949778", "FAIZI ALLAM PUTRA RACHMAN", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0101936779", "JAHRA RAMADANI", 36.67, "Memadai", 80.00, "Baik"],
+            ["0095432065", "DINDA IBRAHIM", 40.00, "Memadai", 73.33, "Memadai"],
+            ["0112713064", "ADZKIA BILBINA", 40.00, "Memadai", 50.00, "Memadai"],
+            ["3105639805", "ILHAM AL FARUQ", 50.00, "Memadai", 73.33, "Memadai"],
+            ["0116246497", "RATU LIFIYA ANJANI", 40.00, "Memadai", 80.00, "Baik"],
+            ["0116991155", "SITI NIRMALA", 53.33, "Memadai", 83.33, "Baik"],
+            ["0107565656", "SIGIT PRATAMA PUTRA", 43.33, "Memadai", 86.67, "Baik"],
+            ["0119932601", "MUHAMMAD SYAHRUL SIDDIQ", 50.00, "Memadai", 73.33, "Memadai"],
+            ["0109676912", "MUHAMAD RASYA SAPUTRA", 50.00, "Memadai", 83.33, "Baik"],
+            ["3119014974", "ABDUL MALIK RIJKI", 46.67, "Memadai", 76.67, "Baik"],
+            ["0112996760", "MAYA MAULIDA", 63.33, "Baik", 83.33, "Baik"],
+            ["0112526580", "SYIFA MAULIDA SETIAWAN", 50.00, "Memadai", 70.00, "Memadai"],
+            ["3101655877", "SAHIRA ALMA RUSMAWAN", 40.00, "Memadai", 83.33, "Baik"],
+            ["3111938066", "MUHAMMAD MAULANA RIZKI", 36.67, "Memadai", 63.33, "Memadai"],
+            ["3105703476", "KEYNARA VALLENSYA", 63.33, "Baik", 80.00, "Baik"],
+            ["0114794412", "MUHAMMAD DJAMIL HABIBIE", 53.33, "Memadai", 53.33, "Memadai"],
+            ["0117125035", "NAURA MAULIDA DAMAYANTI", 36.67, "Memadai", 63.33, "Memadai"],
+            ["0112409266", "ADELIA PUTRI", 46.67, "Memadai", 83.33, "Baik"],
+            ["0111530182", "ZASKIA RAHMADANI", 36.67, "Memadai", 86.67, "Baik"],
+            ["0119548358", "MUHAMMAD AKBAR RAHSAN", 40.00, "Memadai", 60.00, "Memadai"],
+            ["0113167018", "FINA FARIDATUL MILLAH", 36.67, "Memadai", 56.67, "Memadai"],
+            ["0119103401", "ALIP KURNIAWAN", 50.00, "Memadai", 80.00, "Baik"],
+            ["3119571882", "DELA RAMADANI", 26.67, "Kurang", 83.33, "Baik"],
+            ["0112912616", "MARIA QIBTIAH YUSUF", 53.33, "Memadai", 60.00, "Memadai"],
+            ["0111025711", "CHIKA NAYSHILA ZIVANA", 56.67, "Baik", 86.67, "Baik"],
+            ["3119946834", "DHANIYAH HASANAH", 66.67, "Baik", 86.67, "Baik"],
+            ["0109593987", "ROHAYA", 36.67, "Memadai", 70.00, "Memadai"],
+            ["0104996949", "RIZKY ZAHIRA", 36.67, "Memadai", 80.00, "Baik"],
+            ["0109936265", "ANDISTI", 43.33, "Memadai", 73.33, "Memadai"],
+            ["0115969445", "NESYA SUSTIAWAN", 33.33, "Memadai", 46.67, "Kurang"],
+            ["3101984190", "SULTAN FAJAR ISMAIL", 40.00, "Memadai", 86.67, "Baik"],
+            ["3104227559", "MEYCHA PUTRI", 26.67, "Kurang", 63.33, "Memadai"],
+            ["0102999266", "KAFFA NUR LUTFIYANA", 40.00, "Memadai", 70.00, "Memadai"],
+            ["0118021384", "REZAKI AKRAMUL ZINDAN", 50.00, "Memadai", 66.67, "Memadai"],
+            ["3113884933", "TSANIA PUTRI NABILA S.", 40.00, "Memadai", 96.67, "Baik - Istimewa"],
+            ["0117541142", "MUHAMMAD HAFIZHUL ARHAM", 53.33, "Memadai", 76.67, "Baik"],
+            ["3105229027", "ZAHIRA NURUL HUMAIRA", 43.33, "Memadai", 86.67, "Baik"],
+            ["3107103520", "ZALFA MALIKA SOFA", 33.33, "Memadai", 83.33, "Baik"],
+            ["3106336017", "RAFA PUTRA WIJAYA", 43.33, "Memadai", 36.67, "Kurang"],
+            ["0101832567", "AHMAD HERYAWAN", 53.33, "Memadai", 66.67, "Memadai"],
+            ["3118727568", "MUHAMAD GIBRAN PUTRA MULYA", 33.33, "Memadai", 53.33, "Memadai"],
+            ["0103258087", "MUHAMMAD HABIEL ZAKARIA", 50.00, "Memadai", 76.67, "Baik"],
+            ["3108540338", "INDAH PERMATASARI", 30.00, "Kurang", 73.33, "Memadai"],
+            ["0105707920", "NIKE MULANI SABANA", 46.67, "Memadai", 46.67, "Kurang"],
+            ["0109594062", "KAISA LUTHFIATUS SAKNAH", 56.67, "Baik", 76.67, "Baik"],
+            ["3107714816", "MUHAMMAD SAUQY ALFATIH", 40.00, "Memadai", 76.67, "Baik"],
+            ["0118356660", "NADIVA AKILAH", 40.00, "Memadai", 50.00, "Memadai"],
+            ["3107775185", "RYAN RADIANSYAH", 36.67, "Memadai", 66.67, "Memadai"],
+            ["0119213945", "JANISYA PUTRI", 53.33, "Memadai", 73.33, "Memadai"],
+            ["0104939494", "IDWAR MAULANA", 36.67, "Memadai", 70.00, "Memadai"],
+            ["0106329723", "BILQIS SALDIVA", 26.67, "Kurang", 66.67, "Memadai"],
+            ["0106686161", "FAIRUS ALFARIS", 43.33, "Memadai", 80.00, "Baik"],
+            ["0091419647", "TUBAGUS FAIZ BIYADIN", 36.67, "Memadai", 80.00, "Baik"],
+            ["0118837052", "ZUL SATRIO MARDIANSYAH", 56.67, "Baik", 56.67, "Memadai"],
+            ["3111040423", "CINTA NUR IRAWAN", 36.67, "Memadai", 53.33, "Memadai"],
+            ["3117539971", "EZZAR PAIDATUL ADHA", 50.00, "Memadai", 56.67, "Memadai"],
+            ["3118807478", "USWATUN HASANAH SIMATUPANG", 50.00, "Memadai", 80.00, "Baik"],
+            ["0119295805", "WENNY TRIYANI", 50.00, "Memadai", 50.00, "Memadai"],
+            ["0107385774", "NUR ALIFAH", 46.67, "Memadai", 73.33, "Memadai"],
+            ["0104831631", "MUHAMAD AZKA MUFLIHAN", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0109251141", "MUHAMAD LUTHFI FIRDAUS", 36.67, "Memadai", 66.67, "Memadai"],
+            ["0101110209", "AZALIA QAIREN SETIAWAN", 43.33, "Memadai", 76.67, "Baik"],
+            ["0117524896", "RADEN SOLIH DARIZ", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0116190749", "TALIA PUTRI", 23.33, "Kurang", 66.67, "Memadai"],
+            ["0113199581", "FIRLY RIFDIAN MULYADI", 36.67, "Memadai", 46.67, "Kurang"],
+            ["3108764699", "MUHAMMAD NURHAFIZH ASYIAM", 33.33, "Memadai", 60.00, "Memadai"],
+            ["3111346786", "AZKA ARSYABIL", 46.67, "Memadai", 66.67, "Memadai"],
+            ["0118435870", "BILQIS ALEESYA RAMADHANI", 36.67, "Memadai", 86.67, "Baik"],
+            ["0103546098", "AMANDA NUR NAYNI", 30.00, "Kurang", 60.00, "Memadai"],
+            ["0111477790", "DEWANTI AULIA PUTRI", 53.33, "Memadai", 53.33, "Memadai"],
+            ["3107188967", "AZKIA KHOERUL NISA", 26.67, "Kurang", 80.00, "Baik"],
+            ["0108062733", "AULIA NUR ASRI", 56.67, "Baik", 76.67, "Baik"],
+            ["0111329545", "MUHAMAD FIKRI", 36.67, "Memadai", 63.33, "Memadai"],
+            ["3119624021", "ADHWAA KHOERUNNISA", 50.00, "Memadai", 50.00, "Memadai"],
+            ["3107317690", "LAISYA AJRIA WAROTSAT", 30.00, "Kurang", 86.67, "Baik"],
+            ["0101709006", "DIANA PITRIANI", 33.33, "Memadai", 63.33, "Memadai"],
+            ["3100181427", "ILHAM AVICENNA ELHAQ", 56.67, "Baik", 86.67, "Baik"],
+            ["3102578394", "DIMAS PRATAMA", 36.67, "Memadai", 56.67, "Memadai"],
+            ["3119971500", "FAHRI AKBAR", 60.00, "Baik", 83.33, "Baik"],
+            ["3103347595", "MEITA AMALIA", 40.00, "Memadai", 60.00, "Memadai"],
+            ["0118463867", "FIPIT OCCTAVIANI", 40.00, "Memadai", 60.00, "Memadai"],
+            ["0114301017", "HILMA HELINA WAHDIYANI", 36.67, "Memadai", 76.67, "Baik"],
+            ["0118518768", "SULTAN JIBRIL", 33.33, "Memadai", 73.33, "Memadai"],
+            ["3102161724", "MUHAMAD HADYAN JAYYIDA", 33.33, "Memadai", 53.33, "Memadai"],
+            ["0109117658", "RIZA OKTO INDRIANI BACHTIAR", 50.00, "Memadai", 76.67, "Baik"],
+            ["0117246284", "ANINDHYA PUTRI SHAKILLA", 40.00, "Memadai", 76.67, "Baik"],
+            ["0115908270", "TRIA ELPHANA ENJELITA SANUARI", 56.67, "Baik", 66.67, "Memadai"],
+            ["3112436589", "SITI LUTHFIA ZAHRA", 43.33, "Memadai", 66.67, "Memadai"],
+            ["3116404449", "MUHAMMAD ARRIFQI FAHMI", 50.00, "Memadai", 60.00, "Memadai"],
+            ["0104606705", "AHMAD IKSAN MUZAKI", 43.33, "Memadai", 70.00, "Memadai"],
+            ["3113460068", "NAZWA LIAHABIBBAH", 50.00, "Memadai", 56.67, "Memadai"],
+            ["3105916770", "DESTA YUDISTIRA", 40.00, "Memadai", 50.00, "Memadai"],
+            ["0108240763", "JELITA ANGGRAENI", 33.33, "Memadai", 63.33, "Memadai"],
+            ["0116801740", "DAFA TRIANA", 40.00, "Memadai", 63.33, "Memadai"],
+            ["0119809899", "SITI AISYAH", 40.00, "Memadai", 76.67, "Baik"],
+            ["0115280728", "ALICA JULIELISTO", 43.33, "Memadai", 76.67, "Baik"],
+            ["0108334034", "MUHAMAD SYOEBY ALHAPIZI SHOLEHUDIN", 30.00, "Kurang", 46.67, "Kurang"],
+            ["3111892675", "NABILA PUTRI", 46.67, "Memadai", 66.67, "Memadai"],
+            ["0112778664", "RAIHANA FADILLAH MEYSUN", 33.33, "Memadai", 53.33, "Memadai"],
+            ["0112610242", "ALIYA DEVRIANTI", 56.67, "Baik", 83.33, "Baik"],
+            ["0117679549", "ANDRIAN HIDAYATUL AKBAR", 33.33, "Memadai", 66.67, "Memadai"],
+            ["0107939572", "MUHAMAD NIZAM", 43.33, "Memadai", 56.67, "Memadai"],
+            ["0103057163", "ALFIN TONIAWAN", 43.33, "Memadai", 83.33, "Baik"],
+            ["3115994751", "ASIA WAZNA ADILLAH", 43.33, "Memadai", 63.33, "Memadai"],
+            ["0103834147", "DWI ALYATUR RIZKYAH", 53.33, "Memadai", 83.33, "Baik"],
+            ["3114026280", "VIRSA HANANIYA", 43.33, "Memadai", 53.33, "Memadai"],
+            ["0105604372", "ALIZA RAMADANI", 36.67, "Memadai", 66.67, "Memadai"],
+            ["0118017570", "PEBI DMITRI MAULIDIN", 53.33, "Memadai", 80.00, "Baik"],
+            ["3119065915", "ALFIANA ENZA AZAHRA", 53.33, "Memadai", 66.67, "Memadai"],
+            ["0113896288", "IKBAL AHMAD ZULKIFLI", 53.33, "Memadai", 60.00, "Memadai"],
+            ["3101761477", "RIZKI FAHRUL UMAM", 50.00, "Memadai", 80.00, "Baik"],
+            ["0103638930", "DAPA", 46.67, "Memadai", 66.67, "Memadai"],
+            ["3102321375", "MUHAMMAD FADILLAH", 33.33, "Memadai", 76.67, "Baik"],
+            ["0101522178", "ALMAIRA", 53.33, "Memadai", 80.00, "Baik"],
+            ["0101114764", "DELLA PUTRIA AL ADISTY", 66.67, "Baik", 63.33, "Memadai"],
+            ["0115706508", "MUHAMMAD RIZIQ ILHAM", 63.33, "Baik", 90.00, "Baik"],
+            ["0107472289", "MOHAMMAD NURAPLI", 36.67, "Memadai", 80.00, "Baik"],
+            ["0101272765", "HEIDI RAHMA SHAKIRA", 36.67, "Memadai", 73.33, "Memadai"],
+            ["3105136467", "TIARA RAMADHANI ZULTI", 66.67, "Baik", 66.67, "Memadai"],
+            ["0118782551", "ISYAH", 63.33, "Baik", 86.67, "Baik"],
+            ["0114165241", "AINI ATQIYA", 33.33, "Memadai", 50.00, "Memadai"],
+            ["0106499793", "ALFIRA MUTIARA HIDAYAT", 50.00, "Memadai", 56.67, "Memadai"],
+            ["0116822957", "SYAVIRA APRILIANTIKA", 43.33, "Memadai", 66.67, "Memadai"],
+            ["0128055013", "PUTRIYANA", 43.33, "Memadai", 70.00, "Memadai"],
+            ["0112545400", "LATHIFA RADHWA MULYANI", 33.33, "Memadai", 56.67, "Memadai"],
+            ["0119055823", "ZHILAN SEKAR ALSYIFA", 50.00, "Memadai", 76.67, "Baik"],
+            ["0118245802", "MUHAMMAD SABIQ MULYADI", 36.67, "Memadai", 86.67, "Baik"],
+            ["3103584670", "MUHAMMAD TEGAR RASYA BUDIMAN", 23.33, "Kurang", 63.33, "Memadai"],
+            ["3101346097", "ANISA ZAHRA", 40.00, "Memadai", 63.33, "Memadai"],
+            ["3112623760", "MUHAMAD HABI WIJAYA", 53.33, "Memadai", 63.33, "Memadai"],
+            ["3112651515", "MUHAMMAD NURUL FADLAN", 30.00, "Kurang", 50.00, "Memadai"],
+            ["3115039287", "KEYSHA AFRIDIANA PUTRI", 33.33, "Memadai", 66.67, "Memadai"],
+            ["3115829000", "ALIEF ALFAN", 43.33, "Memadai", 76.67, "Baik"],
+            ["0104880855", "NABILA AULIA", 50.00, "Memadai", 76.67, "Baik"],
+            ["0111281514", "FIQHAN ZAHIR NAZMUDIN", 36.67, "Memadai", 30.00, "Kurang"],
+            ["0117478299", "KEYSHA HELIANA KURNIAWAN", 36.67, "Memadai", 73.33, "Memadai"],
+            ["0117831645", "RINDU FATIMATUL ZAHRA", 40.00, "Memadai", 56.67, "Memadai"],
+            ["0118728921", "AZKA ALIFATUL AWWAL", 30.00, "Kurang", 46.67, "Kurang"],
+            ["3105653142", "SABILLA LAILA", 30.00, "Kurang", 56.67, "Memadai"],
+            ["0101942356", "NAZILA MUVLIHAH", 43.33, "Memadai", 83.33, "Baik"],
+            ["0115153113", "ABDUL FATHIR ASSIDIQ", 53.33, "Memadai", 76.67, "Baik"],
+            ["3111425772", "M PIQRI FAHRUROJI", 43.33, "Memadai", 73.33, "Memadai"],
+            ["0106649344", "SELLA ANDRIANI", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0113471345", "MAULADA NABAWI", 30.00, "Kurang", 60.00, "Memadai"],
+            ["3101549542", "MUHAMMAD FATHIR AR - RIZKY MUHARROM", 36.67, "Memadai", 76.67, "Baik"],
+            ["3117290141", "ATASYAH AFIQAH SYAIDAH", 33.33, "Memadai", 73.33, "Memadai"],
+            ["0104478409", "WANDA WIDIASARI", 40.00, "Memadai", 66.67, "Memadai"],
+            ["0107383830", "NUR ALWALIYAH", 40.00, "Memadai", 73.33, "Memadai"],
+            ["3103221682", "DIPA MUTIA", 53.33, "Memadai", 56.67, "Memadai"],
+            ["0102387642", "FIKRI FAUZAN AILMAN", 30.00, "Kurang", 70.00, "Memadai"],
+            ["3111382362", "ABRIELA DEVINA GUNAWAN", 43.33, "Memadai", 70.00, "Memadai"],
+            ["3116804345", "MOHAMAD AZMI MUZAKKI", 23.33, "Kurang", 53.33, "Memadai"],
+            ["0102456181", "GLISZ REIPANA RAHAYU", 23.33, "Kurang", 60.00, "Memadai"],
+            ["0114498672", "RESTU NAZWAL ARMALI", 23.33, "Kurang", 63.33, "Memadai"],
+            ["3100679993", "MUHAMMAD ALINGGA DIANYANTO", 40.00, "Memadai", 53.33, "Memadai"],
+            ["0113734271", "MUHAMMAD ZAHIR ZAIDAN ABDHIANSYAH", 60.00, "Baik", 83.33, "Baik"],
+            ["0114389720", "PUTRI AUDREY KHANSA", 43.33, "Memadai", 73.33, "Memadai"],
+            ["0106946525", "ENJI MAULIDA", 36.67, "Memadai", 43.33, "Kurang"],
+            ["0111492216", "FAUZIAH ARIPATUNISA", 43.33, "Memadai", 70.00, "Memadai"],
+            ["0118831627", "DYWAN FAYYADH FAYYAZA", 33.33, "Memadai", 40.00, "Kurang"],
+            ["0101307516", "ZINTAN RIADUL KAMAL", 50.00, "Memadai", 73.33, "Memadai"],
+            ["0102901486", "ZIRZIS SALIM", 53.33, "Memadai", 83.33, "Baik"],
+            ["3108965446", "MOCH SALMAN ALFARIZI", 33.33, "Memadai", 66.67, "Memadai"],
+            ["0115825983", "SITI NURAZIZAH", 33.33, "Memadai", 70.00, "Memadai"],
+            ["3100679163", "MUHAMAD SYEIKHAN", 26.67, "Kurang", 83.33, "Baik"],
+            ["0101376841", "REFA", 50.00, "Memadai", 63.33, "Memadai"],
+            ["3110662072", "MUHAMMAD NAUFAL RIZKI", 33.33, "Memadai", 50.00, "Memadai"],
+            ["0112027316", "HERLIN JELITA NURMILLATUN NISA", 50.00, "Memadai", 86.67, "Baik"],
+            ["0107761130", "IKHSAN NUL MUTAQIN", 46.67, "Memadai", 50.00, "Memadai"],
+            ["0115445452", "DETRIANA AYUDHIA", 46.67, "Memadai", 73.33, "Memadai"],
+            ["3114984323", "MUHAMMAD KHOERUL AHSAN LUBIS", 20.00, "Kurang", 73.33, "Memadai"],
+            ["3119188275", "AGNACHILA PUTRI ANWAR", 40.00, "Memadai", 76.67, "Baik"],
+            ["3111547832", "MUHAMMAD ZIDAN HENDRIAN AL-ZAMZAMI", 33.33, "Memadai", 80.00, "Baik"],
+            ["0107848552", "BILQIS SYAKILA", 23.33, "Kurang", 66.67, "Memadai"],
+            ["0112932728", "DZAKWAN ADI DARMANA", 50.00, "Memadai", 76.67, "Baik"],
+            ["0116841804", "SITI ADILAH HIKMAH", 43.33, "Memadai", 90.00, "Baik"],
+            ["0113963469", "NUR HILMA ANJAINI", 43.33, "Memadai", 73.33, "Memadai"],
+            ["0115413823", "LARISSA ULFA DHANUAR AMAMI", 36.67, "Memadai", 63.33, "Memadai"],
+            ["0116381340", "AGUNG TRIYOGA", 63.33, "Baik", 73.33, "Memadai"],
+            ["0118224276", "YAZID SUBHAN FAHRIZAL", 50.00, "Memadai", 60.00, "Memadai"],
+            ["0102691491", "NAILATU ZAHRA", 53.33, "Memadai", 73.33, "Memadai"],
+            ["0113596409", "MUHAMMAD IRWAN PRADANA", 40.00, "Memadai", 70.00, "Memadai"],
+            ["0119247147", "IKRIMA LAILATUL MAILIDA", 50.00, "Memadai", 86.67, "Baik"],
+            ["0102550222", "KEYSA AMANDA", 16.67, "Kurang", 60.00, "Memadai"],
+            ["0115168076", "MEILA KEMUNING", 40.00, "Memadai", 93.33, "Baik"],
+            ["0119780022", "NAZMY NURIE ZAHIRA SRIKANDI", 50.00, "Memadai", 73.33, "Memadai"],
+            ["3112612710", "AZQA TRIPUTRA ANUGRAH", 40.00, "Memadai", 90.00, "Baik"],
+            ["3102910799", "PUTRA ILHAM ASPARY", 43.33, "Memadai", 76.67, "Baik"],
+            ["0103973493", "AZRIEN TRI HANZANI", 33.33, "Memadai", 93.33, "Baik"],
+            ["0111522819", "NISA MULYANI", 43.33, "Memadai", 60.00, "Memadai"],
+            ["3105117262", "HIZAM ALFA MAROGHI", 43.33, "Memadai", 53.33, "Memadai"],
+            ["0116620995", "SALSABILA JULIYANI", 36.67, "Memadai", 76.67, "Baik"],
+            ["0112618308", "SENJA NURI MAULIDA", 33.33, "Memadai", 36.67, "Kurang"],
+            ["3115692975", "AZKIA RAHMADILLAH", 36.67, "Memadai", 90.00, "Baik"],
+            ["3119170643", "JIHAN AURELIA", 36.67, "Memadai", 53.33, "Memadai"],
+            ["3108915860", "ABDUL BASITH FATAHILLAH", 56.67, "Baik", 83.33, "Baik"],
+            ["0106968790", "WASHILATUL KAMILAH", 40.00, "Memadai", 83.33, "Baik"],
+            ["0113517794", "TIRANDA FABIANO", 53.33, "Memadai", 53.33, "Memadai"],
+            ["0117992932", "FATHAN ANASRULLAH", 30.00, "Kurang", 53.33, "Memadai"],
+            ["0118141824", "ICA DELPIANA", 40.00, "Memadai", 76.67, "Baik"],
+            ["0114961118", "R. RAISYA QURRATUAINI", 33.33, "Memadai", 83.33, "Baik"],
+            ["0117413599", "RULI BASTIAN", 43.33, "Memadai", 70.00, "Memadai"],
+            ["0112166154", "ULWAN MAULUDI", 50.00, "Memadai", 76.67, "Baik"],
+            ["0114650738", "MALIKHA CHAIRAN", 50.00, "Memadai", 80.00, "Baik"],
+            ["3103382612", "FAKHREZA ARYADI", 46.67, "Memadai", 83.33, "Baik"],
+            ["3114796729", "AHMAD APANDI", 33.33, "Memadai", 73.33, "Memadai"],
+            ["0118379618", "MOCHMMAD MESSI ADIANSYAH", 50.00, "Memadai", 60.00, "Memadai"],
+            ["0102148213", "AIRA KHOIRUNISA", 33.33, "Memadai", 80.00, "Baik"],
+            ["0103957727", "WILDAN NUL WARID", 30.00, "Kurang", 26.67, "Kurang"],
+            ["3112908447", "MUHAMAD AGUNG", 40.00, "Memadai", 60.00, "Memadai"],
+            ["3114917001", "RIZKY ADRIANSYAH", 43.33, "Memadai", 56.67, "Memadai"],
+            ["0104727394", "MUHAMAD NUR KAFFI", 60.00, "Baik", 80.00, "Baik"],
+            ["0102824817", "SITI AISYAH", 40.00, "Memadai", 66.67, "Memadai"],
+            ["3110953965", "NUR AZIZAH PUTRI", 30.00, "Kurang", 80.00, "Baik"],
+            ["3100515085", "MUHAMMAD RIZAL", 26.67, "Kurang", 70.00, "Memadai"],
+            ["3101548056", "KHANZA SRI RAHMAWATI", 23.33, "Kurang", 80.00, "Baik"],
+            ["0117422519", "NATASYA FEBRIYANTI", 20.00, "Kurang", 76.67, "Baik"],
+            ["0101083324", "FADIL AHYAR", 40.00, "Memadai", 63.33, "Memadai"],
+            ["0119941061", "JULIA AMELIA AZARIN", 23.33, "Kurang", 93.33, "Baik"],
+            ["3109841618", "NURHALIFAH", 63.33, "Baik", 70.00, "Memadai"],
+            ["3101119750", "MUTIARA LAILATUL ADHA", 50.00, "Memadai", 70.00, "Memadai"],
+            ["0101130047", "M. FIDAN RIYADI", 33.33, "Memadai", 83.33, "Baik"],
+            ["0113687441", "SABRINA HAFIDZYAH PUTRI", 46.67, "Memadai", 73.33, "Memadai"],
+            ["0111489431", "MUHAMMAD ALFARISY", 36.67, "Memadai", 70.00, "Memadai"],
+            ["0119111263", "AHMAD BAIHAQI", 50.00, "Memadai", 76.67, "Baik"],
+            ["0112036736", "SYIFA NURHAFIZZAH", 20.00, "Kurang", 93.33, "Baik"],
+            ["0117117312", "NAOVAL NAHAR", 33.33, "Memadai", 80.00, "Baik"],
+            ["0107470185", "YASMIN QUROTUL A'IN", 36.67, "Memadai", 53.33, "Memadai"],
+            ["0113536709", "DAFFA PRATAMA", 33.33, "Memadai", 73.33, "Memadai"],
+            ["0112624234", "KEYSA MAULINA FEBRIANTI", 46.67, "Memadai", 66.67, "Memadai"],
+            ["0106400260", "ALYA ESHA TAQIA", 43.33, "Memadai", 76.67, "Baik"],
+            ["0101116357", "SITI JAOZAH NOOR RUBIYAH", 60.00, "Baik", 66.67, "Memadai"],
+            ["0101405171", "RIDYA WANDIRA", 40.00, "Memadai", 76.67, "Baik"],
+            ["0104342052", "ALIVIA AZAHRA", 40.00, "Memadai", 60.00, "Memadai"],
+            ["0105150391", "SITI ULFATUNNISA", 43.33, "Memadai", 86.67, "Baik"],
+            ["0128181817", "KEYSA SAKINATUL HUSNAH", 50.00, "Memadai", 60.00, "Memadai"],
+            ["0109538071", "MUHAMAD ALFIN FIRMANSAH", 20.00, "Kurang", 76.67, "Baik"],
+            ["0103895475", "RISTY AULIYA ZAHIRA", 36.67, "Memadai", 63.33, "Memadai"],
+            ["0101382588", "RADES HARISDA", 43.33, "Memadai", 80.00, "Baik"],
+            ["3114003482", "FAZRI KHOIRUL HAKAM", 53.33, "Memadai", 56.67, "Memadai"]
+        ];
+
+        let database = [];
+
+        // Inisialisasi awal pengolahan database & peringkat
+        function initializeData() {
+            database = rawDatabase.map(row => {
+                const mathScore = parseFloat(row[2]);
+                const indoScore = parseFloat(row[4]);
+                const average = parseFloat(((mathScore + indoScore) / 2).toFixed(2));
+                return {
+                    nisn: row[0],
+                    name: row[1],
+                    math: mathScore,
+                    mathPred: row[3],
+                    indo: indoScore,
+                    indoPred: row[5],
+                    average: average
+                };
+            });
+
+            // Urutkan nilai rata-rata dari yang tertinggi ke terendah
+            database.sort((a, b) => b.average - a.average);
+
+            // Tetapkan nomor peringkat secara otomatis
+            database.forEach((siswa, index) => {
+                siswa.rank = index + 1;
+            });
+
+            // Hitung statistik kumulatif untuk laman utama (Home)
+            calculateClassStatistics();
+        }
+
+        // Penghitungan Rerata & Distribusi Predikat Kelas
+        function calculateClassStatistics() {
+            const totalStudents = database.length;
+            if (totalStudents === 0) return;
+
+            let sumMath = 0;
+            let sumIndo = 0;
+
+            let mBaik = 0, mMemadai = 0, mKurang = 0;
+            let iBaik = 0, iMemadai = 0, iKurang = 0;
+
+            database.forEach(s => {
+                sumMath += s.math;
+                sumIndo += s.indo;
+
+                // Hitung sebaran predikat Matematika
+                if (s.mathPred.toLowerCase().includes("baik")) mBaik++;
+                else if (s.mathPred.toLowerCase().includes("memadai")) mMemadai++;
+                else mKurang++;
+
+                // Hitung sebaran predikat B. Indonesia
+                if (s.indoPred.toLowerCase().includes("baik")) iBaik++;
+                else if (s.indoPred.toLowerCase().includes("memadai")) iMemadai++;
+                else iKurang++;
+            });
+
+            // Update UI Rerata Kelas
+            document.getElementById("avgMat").textContent = (sumMath / totalStudents).toFixed(2);
+            document.getElementById("avgIndo").textContent = (sumIndo / totalStudents).toFixed(2);
+
+            // Update Batang Visual (Render setelah ada transisi)
+            setTimeout(() => {
+                setProgressBar("mathBaik", mBaik, totalStudents, "mathBaikText");
+                setProgressBar("mathMemadai", mMemadai, totalStudents, "mathMemadaiText");
+                setProgressBar("mathKurang", mKurang, totalStudents, "mathKurangText");
+
+                setProgressBar("indoBaik", iBaik, totalStudents, "indoBaikText");
+                setProgressBar("indoMemadai", iMemadai, totalStudents, "indoMemadaiText");
+                setProgressBar("indoKurang", iKurang, totalStudents, "indoKurangText");
+            }, 100);
+        }
+
+        function setProgressBar(elementId, value, total, textId) {
+            const percent = ((value / total) * 100).toFixed(0);
+            const fill = document.getElementById(elementId);
+            const txt = document.getElementById(textId);
+            if (fill) fill.style.width = percent + "%";
+            if (txt) txt.textContent = percent + "% (" + value + " Siswa)";
+        }
+
+        // --- SISTEM NAVIGASI ---
+        const navItems = document.querySelectorAll(".nav-item");
+        const pages = document.querySelectorAll(".page");
+
+        navItems.forEach(item => {
+            item.addEventListener("click", () => {
+                navItems.forEach(n => n.classList.remove("active"));
+                pages.forEach(p => p.classList.remove("active"));
+
+                item.classList.add("active");
+                const pageId = item.getAttribute("data-page");
+                document.getElementById(pageId).classList.add("active");
+
+                if (pageId === "homePage") {
+                    calculateClassStatistics();
+                }
+            });
+        });
+
+        // --- ALERTS ---
+        const customAlert = document.getElementById("customAlert");
+        const alertMsg = document.getElementById("alertMessage");
+
+        function showCustomAlert(msg) {
+            alertMsg.textContent = msg;
+            customAlert.style.display = "flex";
+            setTimeout(() => {
+                customAlert.style.display = "none";
+            }, 4000);
+        }
+
+        // --- PENCARIAN & AMPLOP EFEK KEJUTAN ---
+        const searchBtn = document.getElementById("searchBtn");
+        const nisnInput = document.getElementById("nisnInput");
+        const loadingBox = document.getElementById("loadingBox");
+        const resultContainer = document.getElementById("result-container");
+
+        searchBtn.addEventListener("click", () => {
+            const query = nisnInput.value.trim();
+            customAlert.style.display = "none";
+            resultContainer.style.display = "none";
+            resultContainer.innerHTML = "";
+
+            if (!query) {
+                showCustomAlert("Silakan masukkan nomor NISN Anda terlebih dahulu.");
+                return;
+            }
+
+            // Jalankan loading animasi dramatis selama 1.2 detik
+            loadingBox.style.display = "block";
+
+            setTimeout(() => {
+                loadingBox.style.display = "none";
+
+                // Pencarian berbasis kecocokan persis maupun sebagian demi kenyamanan mobile
+                const siswa = database.find(s => s.nisn === query || s.nisn.includes(query));
+
+                if (!siswa) {
+                    resultContainer.innerHTML = `
+                        <div class="glass-card empty-result">
+                            <i class="fa-regular fa-folder-open" style="font-size: 32px; color: var(--text-sub); margin-bottom: 12px;"></i>
+                            <br><strong>Data Siswa Tidak Ditemukan</strong><br>
+                            Pastikan Anda mengetik digit NISN dengan tepat dan benar.
+                        </div>
+                    `;
+                    resultContainer.style.display = "block";
+                    return;
+                }
+
+                // Pengelompokkan Tema Kartu Rank 
+                let themeClass = "rank-theme-normal";
+                let badgeClass = "badge-normal";
+                let badgeIcon = '<i class="fa-solid fa-ranking-star"></i>';
+                let badgeLabel = "Peringkat #" + siswa.rank;
+
+                if (siswa.rank === 1) {
+                    themeClass = "rank-theme-1";
+                    badgeClass = "badge-1";
+                    badgeIcon = '<i class="fa-solid fa-trophy"></i>';
+                    badgeLabel = "Peringkat 1";
+                } else if (siswa.rank === 2) {
+                    themeClass = "rank-theme-2";
+                    badgeClass = "badge-2";
+                    badgeIcon = '<i class="fa-solid fa-medal"></i>';
+                    badgeLabel = "Peringkat 2";
+                } else if (siswa.rank === 3) {
+                    themeClass = "rank-theme-3";
+                    badgeClass = "badge-3";
+                    badgeIcon = '<i class="fa-solid fa-medal"></i>';
+                    badgeLabel = "Peringkat 3";
+                }
+
+                const matTag = getPredicateTag(siswa.mathPred);
+                const indTag = getPredicateTag(siswa.indoPred);
+
+                resultContainer.innerHTML = `
+                    <div class="result-card ${themeClass}">
+                        
+                        <div class="card-top">
+                            <div>
+                                <span style="font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.5px;">Hasil Ujian Akademik</span>
+                                <h2 style="font-size: 20px; font-weight: 900; color: var(--text-dark); margin-top: 2px;">Nilai TKA</h2>
+                            </div>
+                            <div class="card-rank-badge ${badgeClass}">
+                                ${badgeIcon} ${badgeLabel}
+                            </div>
+                        </div>
+
+                        <!-- Baris Mapel Matematika (Vertikal Aligned - Anti Nabrak) -->
+                        <div class="score-row">
+                            <div class="score-info">
+                                <span class="subject-name">Matematika</span>
+                                <span class="tag-predicate ${matTag}">${siswa.mathPred}</span>
+                            </div>
+                            <div class="score-value">${siswa.math}</div>
+                        </div>
+
+                        <!-- Baris Mapel B. Indonesia (Vertikal Aligned - Anti Nabrak) -->
+                        <div class="score-row">
+                            <div class="score-info">
+                                <span class="subject-name">Bahasa Indonesia</span>
+                                <span class="tag-predicate ${indTag}">${siswa.indoPred}</span>
+                            </div>
+                            <div class="score-value">${siswa.indo}</div>
+                        </div>
+
+                        <!-- Footer Detail Identitas Siswa -->
+                        <div class="card-footer">
+                            <div class="student-name">${siswa.name}</div>
+                            <div class="student-nisn">NISN : ${siswa.nisn}</div>
+
+                            <div class="avg-combined-box">
+                                <span class="avg-label">Rata-Rata Kombinasi</span>
+                                <span class="avg-val">${siswa.average}</span>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+
+                resultContainer.style.display = "block";
+
+            }, 1200);
+        });
+
+        function getPredicateTag(pred) {
+            const normalized = pred.toLowerCase();
+            if (normalized.includes("baik")) return "tag-baik";
+            if (normalized.includes("memadai")) return "tag-memadai";
+            return "tag-kurang";
+        }
+
+        // Jalankan Inisialisasi Database saat Dokumen Siap
+        window.addEventListener("DOMContentLoaded", initializeData);
+    </script>
+</body>
+</html>
